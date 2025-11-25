@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ztory - Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <h1 class="logo">Ztory</h1>
+        <div class="nav-links">
+            <a href="#" class="active">Discover</a>
+            <a href="#">My Shelf (0)</a>
+            <a href="profile.html" class="btn secondary-nav-btn">My Profile</a>
+            <a href="#" id="logout-btn">Log Out</a>
+        </div>
+    </nav>
+    <div class="home-container">
+        <header class="home-header">
+            <h2>Find Your Next Great Read,[User's Name]</h2>
+            <p>Explore thousands of books based on what you love.</p>
+        </header>
+
+        <section class="search-filters">
+            <h3>Filter Books</h3>
+            <div class="filter-group">
+                <select id="genre-filter">
+                    <option value="all">All Genres</option>
+                    <option value="fiction">Fiction</option>
+                    <option value="mystery">Mystery</option>
+                    <option value="sci-fi">Sci-Fi</option>
+                    <option value="fantasy">Fantasy</option>
+                </select>
+                <select id="rating-filter">
+                    <option value="0">All Ratings</option>
+                    <option value="4">4+ Stars</option>
+                    <option value="3">3+ Stars</option>
+                </select>
+                <input type="text" placeholder="Search by Author or Title..." id="author-search">
+                <button class="btn secondary-btn">Search</button>
+            </div>
+        </section>
+
+        <section class="book-list">
+            <h3>Trending Now 🔥</h3>
+            <div class="book-cards-grid">
+                </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+    <script>displaySampleBooks();</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ztory - My Profile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="home-page">
+    <nav class="navbar">
+        <h1 class="logo">Ztory</h1>
+        <div class="nav-links">
+            <a href="home.html" class="active">Discover</a>
+            <a href="home.html">My Shelf (0)</a>
+            <a href="#" id="logout-btn">Log Out</a>
+        </div>
+    </nav>
+    <div class="home-container">
+        <header class="home-header">
+            <h2>Your Ztory Profile</h2>
+            <p>Manage your account details and reading preferences.</p>
+        </header>
+
+        <main class="form-card profile-card">
+            <h3>Account Details</h3>
+
+            <section class="profile-pic-section">
+                <div class="profile-pic-placeholder">
+                    <span>UPLOAD IMAGE</span>
+                    <img id="profile-img-display" src="placeholder.png" alt="Profile Picture">
+                </div>
+                <input type="file" id="profile-pic-upload" accept="image/*" style="display: none;">
+                <button class="btn secondary-btn upload-btn" type="button" onclick="document.getElementById('profile-pic-upload').click();">Upload Picture</button>
+                <small>Max file size: 2MB</small>
+            </section>
+            <div id="profile-details">
+                <p>Loading user data...</p>
+            </div>
+
+            <button class="btn secondary-btn" style="margin-top: 30px;">Edit Profile</button>
+            <button class="btn primary-btn danger-btn">Delete Account</button>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        populateProfilePage();
+        // Add listener for profile picture change
+        document.getElementById('profile-pic-upload').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    document.getElementById('profile-img-display').src = event.target.result;
+                    document.getElementById('profile-img-display').style.display = 'block';
+                    document.querySelector('.profile-pic-placeholder span').style.display = 'none';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+</body>
+</html>
